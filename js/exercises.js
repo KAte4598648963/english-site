@@ -984,4 +984,137 @@
       return { el: wrap };
     }
   };
+
+  /* ---------------- Video quiz: one video that pauses for questions ----------------
+   * player: { src, poster?, title?, start?, end? } — own file (media/…); not `video`, so the frame doesn’t add a second player
+   * items: [{ id, at: <seconds>, q, options: [], answer: <index>, explain? }] — sorted by `at`
+   * The video stops at `at`, shows the question; after the answer it continues by itself from the same moment.
+   * Seeking past an unanswered question is not allowed. */
+  T.videoquiz = {
+    render(ex, api) {
+      const st = api.state;
+      st.answers = st.answers || {};
+      const v = ex.player || {};
+      const items = ex.items.slice().sort((a, b) => a.at - b.at);
+      const n = items.length;
+      const start = Number(v.start) || 0;
+      const end = Number(v.end) || 0;
+      const vid = h('video', { src: v.src, poster: v.poster || null, controls: true, playsinline: true, preload: 'metadata' });
+      const panel = h('div', { class: 'vq-panel', 'aria-live': 'polite' });
+      const counter = h('div', { class: 'vq-counter muted small' });
+      const history = h('div', { class: 'vq-history' });
+      let current = null; // index of the question on screen
+      let resumeTimer = null;
+
+      const keyAt = (i) => keyOf(items[i], i);
+      const nextOpen = () => items.findIndex((it, i) => st.answers[keyAt(i)] == null);
+      const score = () => items.filter((it, i) => st.answers[keyAt(i)] === it.answer).length;
+
+      function block(i, live) {
+        const it = items[i];
+        const k = keyAt(i);
+        const chosen = st.answers[k];
+        const done = chosen != null;
+        const opts = it.options.map((o, oi) =>
+          h(
+            'button',
+            {
+              class: 'opt' + (oi === it.answer ? ' t-correct' : '') + (done && oi === chosen ? ' selected' : '') + (done && oi === it.answer ? ' right' : '') + (done && oi === chosen && oi !== it.answer ? ' wrong' : ''),
+              type: 'button',
+              disabled: done,
+              onclick: () => choose(i, oi)
+            },
+            h('span', { class: 'opt-letter' }, LETTERS[oi]),
+            h('span', { class: 'opt-text' }, o)
+          )
+        );
+        return h(
+          'div',
+          { class: 'q-block' + (live ? ' vq-live' : '') },
+          h('div', { class: 'q-text' }, h('span', { class: 'q-num' }, i + 1), h('span', null, it.q)),
+          h('div', { class: 'opts' + (it.options.length <= 3 && it.options.every((o) => o.length < 26) ? ' opts-row' : '') }, opts),
+          done && it.explain ? h('div', { class: 'explain shown' }, ENG.icon('sparkle'), h('span', null, it.explain)) : null
+        );
+      }
+
+      function paint() {
+        const answered = items.filter((it, i) => st.answers[keyAt(i)] != null).length;
+        counter.textContent = 'Питання: ' + answered + ' / ' + n + (answered ? ' · правильно: ' + score() : '');
+        if (current != null) {
+          const done = st.answers[keyAt(current)] != null;
+          panel.replaceChildren(
+            ...[block(current, true), done ? h('div', { class: 'vq-actions' }, h('button', { class: 'btn btn-primary', type: 'button', onclick: resume }, ENG.icon('play'), 'Дивитися далі')) : null].filter(Boolean)
+          );
+        } else if (nextOpen() < 0) {
+          panel.replaceChildren(h('p', { class: 'vq-hint' }, 'Усі питання пройдено. Можна додивитися відео.'));
+        } else {
+          panel.replaceChildren(h('p', { class: 'vq-hint' }, answered ? 'Натисніть ▶ — відео продовжиться.' : 'Натисніть ▶. Відео зупиниться ' + n + ' рази і поставить питання.'));
+        }
+        history.replaceChildren(...items.map((it, i) => (i !== current && st.answers[keyAt(i)] != null ? block(i, false) : null)).filter(Boolean));
+      }
+
+      function ask(i) {
+        current = i;
+        vid.pause();
+        vid.currentTime = items[i].at;
+        paint();
+        panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+
+      function choose(i, oi) {
+        const k = keyAt(i);
+        if (st.answers[k] != null) return;
+        st.answers[k] = oi;
+        st.t = items[i].at;
+        api.save();
+        paint();
+        if (nextOpen() < 0) api.finish(score(), n);
+        clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(resume, oi === items[i].answer ? 1500 : 3500);
+      }
+
+      function resume() {
+        clearTimeout(resumeTimer);
+        if (current == null) return;
+        const at = items[current].at;
+        current = null;
+        paint();
+        vid.currentTime = at + 0.05;
+        const pr = vid.play();
+        if (pr && pr.catch) pr.catch(() => {});
+      }
+
+      vid.addEventListener('loadedmetadata', () => {
+        const t = Math.max(start, Number(st.t) || 0);
+        if (t) vid.currentTime = t;
+      });
+      vid.addEventListener('timeupdate', () => {
+        const ni = nextOpen();
+        if (current == null && ni >= 0 && vid.currentTime >= items[ni].at) ask(ni);
+        if (end && vid.currentTime >= end) { vid.pause(); vid.currentTime = end; }
+      });
+      vid.addEventListener('seeking', () => {
+        const ni = nextOpen();
+        if (ni >= 0 && vid.currentTime > items[ni].at + 0.2) vid.currentTime = items[ni].at;
+        if (vid.currentTime < start - 0.3) vid.currentTime = start;
+      });
+      vid.addEventListener('play', () => {
+        if (current != null && st.answers[keyAt(current)] == null) { vid.pause(); return; } // answer first
+        if (current != null) { current = null; paint(); }
+        if (end && vid.currentTime >= end - 0.05) vid.currentTime = start;
+      });
+
+      paint();
+      const el = h(
+        'div',
+        { class: 'ex-videoquiz' },
+        h('div', { class: 'passage video-box' }, h('div', { class: 'video-frame' }, vid)),
+        counter,
+        panel,
+        history
+      );
+      return { el };
+    }
+  };
 })();
+
