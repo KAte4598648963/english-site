@@ -44,7 +44,6 @@ Susan wants Nick to come home with her. She worries about her son. But Ben think
 
 In the end, Ben helps Nick with the rent. Nick can stay in his flat. He can learn to live alone and take care of himself.`;
 
-  const NICK = { title: 'Nick’s new flat', text: NICK_TEXT };
 
   const NEW_WORDS = [
     ['independent', 'незалежний'],
@@ -230,7 +229,6 @@ ${NICK_TEXT.split(/\n\s*\n/).map((p) => '<p>' + p + '</p>').join('\n')}
             type: 'speaking',
             title: 'Reading comprehension',
             instructions: 'Дайте відповідь на питання повними реченнями.',
-            passage: NICK,
             groups: [
               {
                 questions: [
@@ -251,7 +249,6 @@ ${NICK_TEXT.split(/\n\s*\n/).map((p) => '<p>' + p + '</p>').join('\n')}
             type: 'truefalse',
             title: 'True or False?',
             instructions: 'Прочитайте речення. Правда чи неправда?',
-            passage: NICK,
             items: [
               { id: 't1', s: 'Nick lives with his parents.', answer: false, explain: 'He lives alone.' },
               { id: 't2', s: 'His flat is small and messy.', answer: true },
@@ -268,7 +265,6 @@ ${NICK_TEXT.split(/\n\s*\n/).map((p) => '<p>' + p + '</p>').join('\n')}
             type: 'choice',
             title: 'Choose the correct answer',
             instructions: 'Оберіть A, B або C.',
-            passage: NICK,
             items: [
               { id: 'c1', q: 'Nick lives in a…', options: ['house', 'flat', 'hotel'], answer: 1 },
               { id: 'c2', q: 'Who visits Nick?', options: ['His friends', 'His teachers', 'His parents'], answer: 2 },
@@ -284,7 +280,6 @@ ${NICK_TEXT.split(/\n\s*\n/).map((p) => '<p>' + p + '</p>').join('\n')}
             type: 'dragdrop',
             title: 'Complete the sentences',
             instructions: 'Доповніть речення словами з рамки.',
-            passage: NICK,
             items: [
               { id: 'w1', text: 'Nick lives in a small {{flat}}.' },
               { id: 'w2', text: 'He lives {{alone}}.' },
