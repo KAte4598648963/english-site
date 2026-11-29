@@ -108,9 +108,14 @@
               type: 'button',
               onclick: () => {
                 if (st.checked) return;
+                if (ex.instant && st.answers[k] != null) return; // instant mode: one try per item
                 st.answers[k] = oi;
                 api.save();
                 paint();
+                if (ex.instant && blocks.every((b) => st.answers[b.k] != null)) {
+                  st.checked = true;
+                  api.finish(blocks.filter((b) => st.answers[b.k] === b.item.answer).length, blocks.length);
+                }
               }
             },
             h('span', { class: 'opt-letter' }, LETTERS[oi]),
@@ -130,24 +135,28 @@
       });
       function paint() {
         blocks.forEach((b) => {
+          // instant mode (ex.instant): each item shows right / wrong as soon as it is answered
+          const shown = !!st.checked || (!!ex.instant && st.answers[b.k] != null);
           b.opts.forEach((o, oi) => {
             const chosen = st.answers[b.k] === oi;
             o.classList.toggle('selected', chosen);
-            o.classList.toggle('right', !!st.checked && oi === b.item.answer);
-            o.classList.toggle('wrong', !!st.checked && chosen && oi !== b.item.answer);
-            o.disabled = !!st.checked;
+            o.classList.toggle('right', shown && oi === b.item.answer);
+            o.classList.toggle('wrong', shown && chosen && oi !== b.item.answer);
+            o.disabled = shown;
           });
-          if (b.explain) b.explain.classList.toggle('shown', !!st.checked);
+          if (b.explain) b.explain.classList.toggle('shown', shown);
         });
       }
       paint();
       return {
         el: h('div', { class: 'ex-choice' }, blocks.map((b) => b.el)),
         ready: () => blocks.every((b) => st.answers[b.k] != null),
-        check() {
-          paint();
-          return { score: blocks.filter((b) => st.answers[b.k] === b.item.answer).length, total: blocks.length };
-        }
+        check: ex.instant
+          ? undefined
+          : () => {
+              paint();
+              return { score: blocks.filter((b) => st.answers[b.k] === b.item.answer).length, total: blocks.length };
+            }
       };
     }
   };
@@ -814,6 +823,7 @@
   /* ---------------- Speaking ---------------- */
   T.speaking = {
     render(ex, api) {
+      if (Array.isArray(ex.groups)) return T.speaking.renderList(ex, api);
       const st = api.state;
       st.tasks = st.tasks || {};
       const SR = ENG.SpeechRecognition;
@@ -914,6 +924,29 @@
         SR ? null : h('p', { class: 'muted small' }, 'Розпізнавання мовлення недоступне в цьому браузері — відповідай уголос і познач завдання виконаним.')
       );
       return { el, noRetry: true };
+    },
+
+    /* plain mode: ex.groups = [{ title?, questions: ['…' | { q, model }] }] — just a numbered list of questions,
+       no answer boxes; one «Готово» button marks it done. `model` is shown only in Teacher mode. */
+    renderList(ex, api) {
+      const st = api.state;
+      const groups = ex.groups.map((g) =>
+        h(
+          'div',
+          { class: 'speak-list-group' },
+          g.title ? h('div', { class: 'mini-label' }, g.title) : null,
+          h(
+            'ol',
+            { class: 'speak-list' },
+            (g.questions || []).map((q) => {
+              const text = typeof q === 'string' ? q : q.q;
+              return h('li', null, h('span', null, text), ' ', speakBtn(text, 'Прослухати питання'), typeof q === 'object' && q.model ? h('div', { class: 't-hint block' }, q.model) : null);
+            })
+          )
+        )
+      );
+      const btn = st.done ? null : h('div', { class: 'rule-actions' }, h('button', { class: 'btn btn-primary', type: 'button', onclick: (e) => { e.currentTarget.parentNode.remove(); api.finish(1, 1); } }, ENG.icon('check'), 'Готово'));
+      return { el: h('div', { class: 'ex-speaking ex-speak-list' }, groups, btn), noRetry: true };
     }
   };
 

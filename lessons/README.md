@@ -19,7 +19,7 @@
 |---|---|
 | `video` | крок «просто подивись»: `video`, опційно `notice: ['на що звернути увагу']`, `button` |
 | `rule` | `html` — теорія (таблиці, `.ex-line`, `.tip`, `<mark>`) |
-| `choice` | `items: [{ id, q, options: [], answer: <index>, explain?, say?, video? }]` — опції показуються в заданому порядку; `say: 'text'` — кнопка озвучення біля питання (аудіювання); `video: { youtube, start, end }` — свій кліп для пункту (напр. «пауза: що далі?») |
+| `choice` | `items: [{ id, q, options: [], answer: <index>, explain?, say?, video? }]`, опційно `instant: true` — кожен пункт одразу показує правильно / неправильно після кліку (без кнопки «Перевірити»); опції показуються в заданому порядку; `say: 'text'` — кнопка озвучення біля питання (аудіювання); `video: { youtube, start, end }` — свій кліп для пункту (напр. «пауза: що далі?») |
 | `truefalse` | `items: [{ id, s, answer: true/false, explain? }]` |
 | `gap` | `items: [{ id, text: 'I {{went|did go}} home.', hint? }]` — у `{{…}}` правильні варіанти через `|` |
 | `dragdrop` | `items` як у `gap` + `distractors: []` (зайві слова) |
@@ -29,7 +29,7 @@
 | `sort` | `columns: [{ title, ua?, items: ['word', …] }, …]` — розкласти слова по 2–3 колонках |
 | `dictation` | `items: [{ id, text }]` |
 | `writing` | `prompt, minWords, maxWords, phrases[], checklist[], model` |
-| `speaking` | `tasks: [{ id, q, tips?, model? }], phrases[]`, опційно `checklist: ['Come in!', …]` — чекбокси, які відмічає викладач (зберігаються з прогресом), і `teacherNote: '…'` — підказка, видима лише в Teacher mode |
+| `speaking` | `tasks: [{ id, q, tips?, model? }], phrases[]`, опційно `checklist: ['Come in!', …]` — чекбокси, які відмічає викладач (зберігаються з прогресом), і `teacherNote: '…'` — підказка, видима лише в Teacher mode. Або `groups: [{ title?, questions: ['…' \| { q, model }] }]` замість `tasks` — просто нумерований список питань без полів для відповіді, одна кнопка «Готово»; `model` видно лише в Teacher mode |
 | `videoquiz` | `player: { src, poster?, title?, start?, end? }` (власний файл), `items: [{ id, at: <секунди>, q, options: [], answer, explain? }]` — одне відео, яке саме зупиняється на `at` і ставить питання; після відповіді продовжує з того ж місця; перемотати повз питання без відповіді не можна (зразок — `a1/a1-m7-l2.js`, `flat-pause`) |
 | `vanish` | `items: [{ id, text: 'Come in!', alts?: ['…'] }]` — «фраза, що зникає»: кожне «Далі» ховає одне слово; коли зникли всі, учень пише фразу повністю (регістр і кінцева пунктуація не враховуються; скорочення ’s — додай у `alts`) |
 

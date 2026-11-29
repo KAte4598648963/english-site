@@ -3,7 +3,8 @@
  * Video: “When your mum and dad visit your first flat | My Family - BBC” (YouTube wXFQ-ibAIIM),
  * owner’s screen recording media/a1/my-family-flat.mp4 (4:13). The lesson uses 0:00–1:08.
  * Target: 5 phrases (Come in! / Welcome to my flat! / Here’s the kitchen. / It’s small, but it’s cosy. / Where’s the bathroom?)
- * + there is / there are vs here is / here are. 15 exercises, strictly linear.
+ * + there is / there are vs here is / here are. 17 exercises: Video · Speaking · Words and phrases ·
+ * Reading (Nick’s story + 6 tasks) · Grammar · Final check.
  * Exercise IDs are PERMANENT.
  *
  * Transcript 0:00–1:30 (burned-in BBC subtitles; speakers checked by picture, context and voice pitch):
@@ -30,37 +31,33 @@
   const POSTER = 'media/a1/my-family-flat.jpg';
   const clip = (start, end, title) => ({ src: VIDEO_SRC, poster: POSTER, start, end, title });
 
-  const TEXT_A = {
-    title: 'Text A · Cosy flat in Brighton',
-    text: `COSY FLAT IN BRIGHTON
+  const NICK_TEXT = `Nick is a young man. He has a new flat. He lives alone because he wants to be independent.
 
-Welcome to my flat! It’s on the second floor, near the sea. It’s small, but it’s cosy. There’s a living room with a big sofa and two windows. There’s one bedroom. The kitchen is small, and there’s a new fridge. There isn’t a garden. The bathroom is next to the bedroom.
+His flat is not very nice. It is small and messy. There is a bed, a table and a lamp. The flat is not very comfortable.
 
-£60 a night. Message me: Lucy`
-  };
+One day, Nick’s parents, Ben and Susan, visit him. Susan is surprised. She doesn’t like the flat. She thinks it is very dirty. Ben looks around and makes jokes.
 
-  const TEXT_B = {
-    title: 'Text B · A message from Mum',
-    text: `Hi Kate! Dad and I are at Tom’s new flat. Tom says, “Come in! Here’s the kitchen!” It’s very small. There’s a fridge, but there’s no food in it! The living room is OK. There are two chairs and a sofa. Dad asks, “Where’s the bathroom?” Tom says, “It’s next to the bedroom, Dad!”
+Nick has a problem. He has only one light bulb, so he moves it from one room to another!
 
-Love, Mum`
-  };
+Then the landlord comes to the flat. He wants his rent money. Nick has no job now. He worked in a pub, but he lost his job. He also has money problems.
 
-  const REVIEW = {
-    title: 'Anna’s review',
-    text: `1. The flat is near the sea.
+Susan wants Nick to come home with her. She worries about her son. But Ben thinks Nick must learn to be responsible.
 
-2. It’s small, but it’s cosy.
+In the end, Ben helps Nick with the rent. Nick can stay in his flat. He can learn to live alone and take care of himself.`;
 
-3. There are three windows in the living room.
+  const NICK = { title: 'Nick’s new flat', text: NICK_TEXT };
 
-4. There’s a new fridge in the kitchen.
+  const NEW_WORDS = [
+    ['independent', 'незалежний'],
+    ['messy', 'неохайний, безладний'],
+    ['comfortable', 'комфортний'],
+    ['surprised', 'здивований'],
+    ['light bulb', 'лампочка'],
+    ['worry', 'хвилюватися'],
+    ['responsible', 'відповідальний'],
+    ['take care of', 'піклуватися про']
+  ];
 
-5. There isn’t a garden, but that’s OK.`
-  };
-
-  const PHRASES = ['Come in!', 'Welcome to my flat!', 'Here’s the kitchen.', 'It’s small, but it’s cosy.', 'Where’s the bathroom?'];
-  const HT = ['Here’s', 'Here are', 'There’s', 'There are'];
   const TRAP = ['Here’s the kitchen.', 'There’s a kitchen.', 'Where’s the kitchen?', 'Here are the kitchens.'];
 
   ENG.registerLesson({
@@ -92,7 +89,7 @@ Love, Mum`
             type: 'videoquiz',
             title: 'Pause: what’s next?',
             instructions: 'Відео зупиниться 4 рази. Оберіть, що персонаж скаже далі.',
-            player: { src: VIDEO_SRC, poster: POSTER, start: 0, end: 76.5, title: 'My Family: Mum and Dad visit Nick’s flat' },
+            player: { src: VIDEO_SRC, poster: POSTER, start: 0, title: 'My Family: Mum and Dad visit Nick’s flat' },
             items: [
               {
                 id: 'p1',
@@ -137,24 +134,32 @@ Love, Mum`
           {
             id: 'flat-talk',
             type: 'speaking',
-            title: 'About your home',
+            title: 'Let’s talk',
             instructions: 'Дайте відповідь на питання повними реченнями.',
-            tasks: [
-              { id: 't1', q: 'Do you live in a flat or a house?' },
-              { id: 't2', q: 'Is your home big or small?' },
-              { id: 't3', q: 'What’s your favourite room?' },
-              { id: 't4', q: 'Who visits you at home?' },
-              { id: 't5', q: 'Is your kitchen cosy?' }
+            groups: [
+              {
+                title: 'About the video',
+                questions: [
+                  { q: 'What does Nick’s apartment look like?', model: 'It’s small and messy. It isn’t very comfortable.' },
+                  { q: 'What does Susan think about the apartment?', model: 'She doesn’t like it. She thinks it is very dirty.' },
+                  { q: 'Why does the landlord come to Nick’s flat?', model: 'He wants his rent money.' },
+                  { q: 'Does Nick have a job?', model: 'No, he doesn’t. He lost his job.' },
+                  { q: 'Who helps Nick with the rent?', model: 'Ben, his dad, helps him.' }
+                ]
+              },
+              {
+                title: 'About you',
+                questions: [
+                  'Do you live in a house or a flat?',
+                  'Do you live alone or with your family?',
+                  'How many rooms are there in your home?',
+                  'What is your favourite room?',
+                  'Do you like your home? Why?',
+                  'Would you like to live alone in the future?',
+                  'What things do you need in a new apartment?'
+                ]
+              }
             ]
-          },
-          {
-            id: 'flat-roleplay',
-            type: 'speaking',
-            title: 'Parents’ visit',
-            instructions: 'Ви господар, а викладач — ваша мама чи тато, які вперше прийшли до вас у гості. Проведіть їх вашою справжньою квартирою. Використайте всі 5 фраз.',
-            checklist: PHRASES,
-            teacherNote: 'Ask: Where’s the bathroom? Is there a fridge? Is it small? The learner answers with Here’s… / There’s… / It’s small, but it’s cosy.',
-            tasks: [{ id: 'r1', q: 'Show your mum or dad around your flat.' }]
           }
         ]
       },
@@ -187,20 +192,6 @@ Love, Mum`
             ]
           },
           {
-            id: 'flat-situations',
-            type: 'match',
-            title: 'What do you say?',
-            instructions: 'Що ви скажете в цій ситуації? З’єднайте ситуацію з фразою.',
-            pairs: [
-              ['Ваш друг стоїть за дверима.', 'Come in!'],
-              ['Батьки вперше бачать вашу квартиру.', 'Welcome to my flat!'],
-              ['Ви відчиняєте двері на кухню.', 'Here’s the kitchen.'],
-              ['Квартира невелика, але вам у ній подобається.', 'It’s small, but it’s cosy.'],
-              ['Ви в гостях і шукаєте туалет.', 'Where’s the bathroom?']
-            ],
-            rightOrder: [2, 4, 0, 3, 1]
-          },
-          {
             id: 'flat-vanish',
             type: 'vanish',
             title: 'Disappearing phrase',
@@ -215,6 +206,7 @@ Love, Mum`
           },
           {
             id: 'flat-listen-trap',
+            instant: true,
             type: 'choice',
             title: 'Sound trap',
             instructions: 'Послухайте й оберіть, що ви почули.',
@@ -234,48 +226,121 @@ Love, Mum`
         title: 'Reading',
         exercises: [
           {
-            id: 'flat-read-tf',
-            type: 'truefalse',
-            title: 'Two flats',
-            instructions: 'Прочитайте обидва тексти. Правда чи неправда?',
-            passage: [TEXT_A, TEXT_B],
-            items: [
-              { id: 'r1', s: 'Lucy’s flat is near the sea.', answer: true },
-              { id: 'r2', s: 'There are two bedrooms in Lucy’s flat.', answer: false, explain: 'Text A: There’s one bedroom.' },
-              { id: 'r3', s: 'There’s a garden.', answer: false, explain: 'Text A: There isn’t a garden.' },
-              { id: 'r4', s: 'Lucy’s bathroom is next to the bedroom.', answer: true },
-              { id: 'r5', s: 'Tom’s fridge is full of food.', answer: false, explain: 'Text B: there’s no food in it!' },
-              { id: 'r6', s: 'There are two chairs in Tom’s living room.', answer: true },
-              { id: 'r7', s: 'Dad asks, “Where’s the bathroom?”', answer: true },
-              { id: 'r8', s: 'Mum says Tom’s kitchen is big.', answer: false, explain: 'Text B: It’s very small.' }
-            ]
+            id: 'nick-read-text',
+            type: 'rule',
+            title: 'Nick’s new flat',
+            instructions: 'Подивіться на фото. Прочитайте текст. Вивчіть нові слова під текстом.',
+            html: `
+<img class="read-pic" src="media/a1/nick-flat-room.jpg" alt="A small bedroom with a bed, a desk, a lamp and a window" loading="lazy">
+${NICK_TEXT.split(/\n\s*\n/).map((p) => '<p>' + p + '</p>').join('\n')}
+<h3>New words</h3>
+<div class="table-wrap"><table>
+  <tr><th>Word</th><th>Translation</th></tr>
+  ${NEW_WORDS.map(([en, ua]) => '<tr><td><b>' + en + '</b></td><td>' + ua + '</td></tr>').join('\n  ')}
+</table></div>`
           },
           {
-            id: 'flat-inventory',
-            type: 'sort',
-            title: 'What’s in Lucy’s flat?',
-            instructions: 'Прочитайте текст A. Розкладіть картки: що є у квартирі Люсі, а чого немає.',
-            passage: [TEXT_A],
-            columns: [
-              { title: 'There is / There are', ua: 'є', items: ['a big sofa', 'two windows', 'one bedroom', 'a new fridge', 'a bathroom'] },
-              { title: 'There isn’t / There aren’t', ua: 'немає', items: ['a garden', 'two bedrooms', 'a big kitchen'] }
-            ]
-          },
-          {
-            id: 'flat-lie',
-            type: 'choice',
-            title: 'Find the lie',
-            instructions: 'Анна жила у квартирі Люсі і написала відгук. Одне речення неправдиве. Знайдіть його.',
-            passage: [TEXT_A, REVIEW],
-            items: [
+            id: 'nick-questions',
+            type: 'speaking',
+            title: 'Reading comprehension',
+            instructions: 'Дайте відповідь на питання повними реченнями.',
+            passage: NICK,
+            groups: [
               {
-                id: 'l1',
-                q: 'Which sentence in Anna’s review is false?',
-                options: ['1', '2', '3', '4', '5'],
-                answer: 2,
-                explain: 'Text A: There’s a living room with a big sofa and two windows.'
+                questions: [
+                  { q: 'How old is Nick? (If the text doesn’t say, skip this question.)', model: 'The text doesn’t say. He is a young man.' },
+                  { q: 'Where does Nick live?', model: 'He lives in a small flat.' },
+                  { q: 'Does Nick live with his parents?', model: 'No, he doesn’t. He lives alone.' },
+                  { q: 'What is in his flat?', model: 'There is a bed, a table and a lamp.' },
+                  { q: 'Why does Nick move the light bulb?', model: 'Because he has only one light bulb.' },
+                  { q: 'Where did Nick work?', model: 'He worked in a pub.' },
+                  { q: 'Why does Susan want Nick to come home?', model: 'Because she worries about her son.' },
+                  { q: 'Who helps Nick with the rent?', model: 'Ben helps Nick with the rent.' }
+                ]
               }
             ]
+          },
+          {
+            id: 'nick-tf',
+            type: 'truefalse',
+            title: 'True or False?',
+            instructions: 'Прочитайте речення. Правда чи неправда?',
+            passage: NICK,
+            items: [
+              { id: 't1', s: 'Nick lives with his parents.', answer: false, explain: 'He lives alone.' },
+              { id: 't2', s: 'His flat is small and messy.', answer: true },
+              { id: 't3', s: 'Susan likes Nick’s flat.', answer: false, explain: 'She doesn’t like the flat.' },
+              { id: 't4', s: 'Nick has two light bulbs.', answer: false, explain: 'He has only one light bulb.' },
+              { id: 't5', s: 'Nick works in a hospital.', answer: false, explain: 'He has no job now. He worked in a pub.' },
+              { id: 't6', s: 'The landlord wants money.', answer: true },
+              { id: 't7', s: 'Ben wants Nick to learn responsibility.', answer: true },
+              { id: 't8', s: 'Ben helps Nick with the rent.', answer: true }
+            ]
+          },
+          {
+            id: 'nick-choice',
+            type: 'choice',
+            title: 'Choose the correct answer',
+            instructions: 'Оберіть A, B або C.',
+            passage: NICK,
+            items: [
+              { id: 'c1', q: 'Nick lives in a…', options: ['house', 'flat', 'hotel'], answer: 1 },
+              { id: 'c2', q: 'Who visits Nick?', options: ['His friends', 'His teachers', 'His parents'], answer: 2 },
+              { id: 'c3', q: 'Susan is…', options: ['surprised', 'happy', 'bored'], answer: 0 },
+              { id: 'c4', q: 'Nick has only one…', options: ['bed', 'lamp', 'light bulb'], answer: 2 },
+              { id: 'c5', q: 'Nick worked in a…', options: ['school', 'pub', 'shop'], answer: 1 },
+              { id: 'c6', q: 'Who wants Nick to come home?', options: ['Ben', 'Susan', 'The landlord'], answer: 1 },
+              { id: 'c7', q: 'Who pays the rent?', options: ['Ben helps Nick', 'Susan’s friend', 'The landlord'], answer: 0 }
+            ]
+          },
+          {
+            id: 'nick-complete',
+            type: 'dragdrop',
+            title: 'Complete the sentences',
+            instructions: 'Доповніть речення словами з рамки.',
+            passage: NICK,
+            items: [
+              { id: 'w1', text: 'Nick lives in a small {{flat}}.' },
+              { id: 'w2', text: 'He lives {{alone}}.' },
+              { id: 'w3', text: 'Ben and Susan are his {{parents}}.' },
+              { id: 'w4', text: 'Nick has only one {{lamp}}.' },
+              { id: 'w5', text: 'Nick doesn’t have a {{job}}.' },
+              { id: 'w6', text: 'The {{landlord}} comes to Nick’s flat.' },
+              { id: 'w7', text: 'Nick has problems with {{money}}.' },
+              { id: 'w8', text: 'Ben helps Nick with the {{rent}}.' }
+            ],
+            distractors: []
+          },
+          {
+            id: 'nick-order',
+            type: 'order',
+            title: 'Put the words in the correct order',
+            instructions: 'Складіть правильні речення.',
+            items: [
+              { id: 'o1', prompt: 'lives / Nick / alone', answer: 'Nick lives alone.' },
+              { id: 'o2', prompt: 'small / is / His / flat', answer: 'His flat is small.' },
+              { id: 'o3', prompt: 'parents / his / visit / him', answer: 'His parents visit him.' },
+              { id: 'o4', prompt: 'one / has / Nick / lamp', answer: 'Nick has one lamp.' },
+              { id: 'o5', prompt: 'job / lost / his / He', answer: 'He lost his job.' },
+              { id: 'o6', prompt: 'wants / money / landlord / The', answer: 'The landlord wants money.' },
+              { id: 'o7', prompt: 'home / Susan / wants / Nick / to / come', answer: 'Susan wants Nick to come home.' },
+              { id: 'o8', prompt: 'helps / Ben / Nick', answer: 'Ben helps Nick.' }
+            ]
+          },
+          {
+            id: 'nick-match',
+            type: 'match',
+            title: 'Match the questions and answers',
+            instructions: 'З’єднайте питання з відповіддю.',
+            pairs: [
+              ['Where does Nick live?', 'In a small flat.'],
+              ['Who visits Nick?', 'His parents.'],
+              ['Where did Nick work?', 'In a pub.'],
+              ['Why does Susan want Nick home?', 'Because she worries about Nick.'],
+              ['What does the landlord want?', 'Rent money.'],
+              ['Who helps Nick?', 'Ben.']
+            ],
+            rightOrder: [2, 3, 0, 1, 4, 5]
           }
         ]
       },
@@ -302,35 +367,29 @@ Love, Mum`
 <b>Are there</b> two windows? — Yes, there <b>are</b>. / No, there <b>aren’t</b>.</div>`
           },
           {
-            id: 'flat-here-there',
-            type: 'choice',
-            title: 'Show or tell?',
-            instructions: 'Прочитайте ситуацію в дужках і оберіть правильний початок речення.',
+            id: 'here-is-are',
+            type: 'gap',
+            title: 'Here is / Here are',
+            instructions: 'Вставте Here is або Here are. Пам’ятайте: Here = «ось». Ми показуємо на щось або даємо щось.',
             items: [
-              { id: 'h1', q: '(You open the kitchen door.) ___ the kitchen.', options: HT, answer: 0 },
-              { id: 'h2', q: '(You describe your room.) ___ two windows in my room.', options: HT, answer: 3 },
-              { id: 'h3', q: '(You give your friend the keys.) ___ your keys.', options: HT, answer: 1 },
-              { id: 'h4', q: '(You describe the kitchen.) ___ a new fridge.', options: HT, answer: 2 },
-              { id: 'h5', q: '(You open the bathroom door.) ___ the bathroom.', options: HT, answer: 0 },
-              { id: 'h6', q: '(You describe the living room.) ___ a big sofa.', options: HT, answer: 2 },
-              { id: 'h7', q: '(You show two bedrooms.) ___ the bedrooms.', options: HT, answer: 1 },
-              { id: 'h8', q: '(You describe the living room.) ___ three chairs.', options: HT, answer: 3 }
+              { id: 'h1', text: '{{Here is|Here’s}} my room!', hint: 'Ось моя кімната!' },
+              { id: 'h2', text: '{{Here are}} your keys!', hint: 'Ось твої ключі!' },
+              { id: 'h3', text: '{{Here is|Here’s}} the kitchen!', hint: 'Ось кухня!' },
+              { id: 'h4', text: '{{Here is|Here’s}} your coffee!', hint: 'Ось твоя кава!' },
+              { id: 'h5', text: '{{Here are}} the bedrooms!', hint: 'Ось спальні!' }
             ]
           },
           {
-            id: 'flat-dialogue-gap',
+            id: 'there-is-are',
             type: 'gap',
-            title: 'Tom’s flat',
-            instructions: 'Мама і тато прийшли до Тома. Вставте пропущені слова.',
-            note: '<p><b>Here’s</b> · <b>Here are</b> · <b>There’s</b> · <b>There are</b> · <b>Is there…?</b> · <b>Where’s…?</b></p>',
+            title: 'There is / There are',
+            instructions: 'Вставте There is або There are. Пам’ятайте: There = «є». Ми говоримо, що щось знаходиться в певному місці.',
             items: [
-              { id: 'd1', text: 'Tom: {{Come in}}! Welcome to my flat!' },
-              { id: 'd2', text: 'Mum: Oh! It {{is|’s}} very small, Tom.' },
-              { id: 'd3', text: 'Tom: Yes, it’s small, but it’s {{cosy}}. {{Here’s|Here is}} the kitchen.' },
-              { id: 'd4', text: 'Dad: {{Is there}} a fridge?' },
-              { id: 'd5', text: 'Tom: Yes, {{there is}}. And {{there are|there’re}} two windows in the living room.' },
-              { id: 'd6', text: 'Mum: {{Where’s|Where is}} the bathroom?' },
-              { id: 'd7', text: 'Tom: It’s next to the bedroom. Look, {{here are}} your keys!' }
+              { id: 't1', text: '{{There is|There’s}} a bed in my room.', hint: 'У моїй кімнаті є ліжко.' },
+              { id: 't2', text: '{{There are}} two windows in the kitchen.', hint: 'На кухні є два вікна.' },
+              { id: 't3', text: '{{There is|There’s}} a sofa in the living room.', hint: 'У вітальні є диван.' },
+              { id: 't4', text: '{{There are}} three chairs near the table.', hint: 'Біля столу є три стільці.' },
+              { id: 't5', text: '{{There is|There’s}} a fridge in the kitchen.', hint: 'На кухні є холодильник.' }
             ]
           }
         ]
@@ -384,7 +443,7 @@ Love, Mum`
       'grand tour': 'велика екскурсія', 'let me': 'дозвольте мені', 'let me give you': 'дозвольте влаштувати вам', 'next': 'далі',
       'shows': 'показує', 'so many rooms': 'стільки кімнат', 'so many': 'так багато', 'rooms': 'кімнати', 'loo': 'туалет (розм., брит.)',
       'toilet': 'туалет', 'british english': 'британська англійська', 'joking': 'жартує', "no, i'm fine": 'ні, я в порядку', 'fine': 'в порядку',
-      'without sound': 'без звуку', 'goodbye': 'до побачення', 'see you soon': 'до зустрічі', 'starts': 'починає', 'tour': 'екскурсія', 'already': 'вже', 'inside': 'всередині', 'knows': 'знає', 'guest': 'гість', 'host': 'господар', 'joke': 'жарт', 'makes a joke': 'жартує', 'tiny': 'крихітний', 'opens the door': 'відчиняє двері', 'sound': 'звук', 'watch': 'дивитися', 'does': 'робить (доп. дієслово)', 'say': 'казати', 'ask': 'питати', 'in this lesson': 'у цьому уроці'
+      'without sound': 'без звуку', 'young': 'молодий', 'alone': 'сам, на самоті', 'independent': 'незалежний', 'nice': 'гарний', 'messy': 'неохайний, безладний', 'bed': 'ліжко', 'table': 'стіл', 'lamp': 'лампа', 'comfortable': 'комфортний', 'one day': 'одного дня', 'surprised': 'здивований', 'dirty': 'брудний', 'looks around': 'роззирається', 'jokes': 'жарти', 'problem': 'проблема', 'light bulb': 'лампочка', 'bulb': 'лампочка', 'moves': 'переносить', 'another': 'інший', 'then': 'потім', 'landlord': 'орендодавець', 'rent': 'оренда, орендна плата', 'rent money': 'гроші за оренду', 'money': 'гроші', 'job': 'робота', 'worked': 'працював', 'pub': 'паб', 'lost': 'втратив', 'also': 'також', 'worries': 'хвилюється', 'worry': 'хвилюватися', 'must': 'мусить', 'learn': 'вчитися', 'responsible': 'відповідальний', 'responsibility': 'відповідальність', 'in the end': 'зрештою', 'helps': 'допомагає', 'stay': 'залишатися', 'take care of': 'піклуватися про', 'himself': 'себе', 'apartment': 'квартира', 'look like': 'виглядати', 'think about': 'думати про', 'family': 'сім’я', 'how many': 'скільки', 'why': 'чому', 'would you like': 'чи хотіли б ви', 'future': 'майбутнє', 'need': 'потребувати', 'how old': 'скільки років', 'skip': 'пропустити', 'hospital': 'лікарня', 'pays': 'платить', 'hotel': 'готель', 'teachers': 'вчителі', 'friends': 'друзі', 'happy': 'щасливий', 'bored': 'знуджений', 'school': 'школа', 'coffee': 'кава', 'near': 'біля', 'correct': 'правильний', 'order': 'порядок', 'answers': 'відповіді', 'complete': 'доповнити', 'comprehension': 'розуміння', 'new words': 'нові слова', 'word': 'слово', 'translation': 'переклад', 'about you': 'про вас', 'about the video': 'про відео', 'let’s talk': 'поговорімо', "let's talk": 'поговорімо', 'goodbye': 'до побачення', 'see you soon': 'до зустрічі', 'starts': 'починає', 'tour': 'екскурсія', 'already': 'вже', 'inside': 'всередині', 'knows': 'знає', 'guest': 'гість', 'host': 'господар', 'joke': 'жарт', 'makes a joke': 'жартує', 'tiny': 'крихітний', 'opens the door': 'відчиняє двері', 'sound': 'звук', 'watch': 'дивитися', 'does': 'робить (доп. дієслово)', 'say': 'казати', 'ask': 'питати', 'in this lesson': 'у цьому уроці'
     }
   });
 })();
