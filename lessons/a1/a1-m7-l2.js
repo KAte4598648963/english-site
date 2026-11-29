@@ -3,7 +3,7 @@
  * Video: “When your mum and dad visit your first flat | My Family - BBC” (YouTube wXFQ-ibAIIM),
  * owner’s screen recording media/a1/my-family-flat.mp4 (4:13). The lesson uses 0:00–1:08.
  * Target: 5 phrases (Come in! / Welcome to my flat! / Here’s the kitchen. / It’s small, but it’s cosy. / Where’s the bathroom?)
- * + there is / there are vs here is / here are. 17 exercises: Video · Speaking · Words and phrases ·
+ * + there is / there are vs here is / here are. 16 exercises: Video · Speaking · Words and phrases ·
  * Reading (Nick’s story + 6 tasks) · Grammar · Final check.
  * Exercise IDs are PERMANENT.
  *
@@ -24,12 +24,11 @@
  *   1:22 NICK: Well, I’ve only got one bulb, so I have to move it from room to room.
  *   1:26 SUSAN: Never mind. Eugh. I’m fine.
  * Target phrases in the video: “Come in!” and “It’s small, but it’s cosy.” — not in the scene. Close versions:
- *   “Welcome to Casa de Nick.”, “This is the kitchen.”, “And where’s the loo?” — used word for word in ex. 1–2.
+ *   “Welcome to Casa de Nick.”, “This is the kitchen.”, “And where’s the loo?” — used word for word in flat-pause.
  */
 (function () {
   const VIDEO_SRC = 'media/a1/my-family-flat.mp4';
   const POSTER = 'media/a1/my-family-flat.jpg';
-  const clip = (start, end, title) => ({ src: VIDEO_SRC, poster: POSTER, start, end, title });
 
   const NICK_TEXT = `Nick is a young man. He has a new flat. He lives alone because he wants to be independent.
 
@@ -71,19 +70,6 @@ In the end, Ben helps Nick with the rent. Nick can stay in his flat. He can lear
         id: 'listening',
         title: 'Video',
         exercises: [
-          {
-            id: 'flat-mute',
-            type: 'match',
-            title: 'Watch without sound',
-            instructions: 'Подивіться перші 30–40 секунд без звуку. Як ви думаєте, хто що каже? З’єднайте персонажа з фразою. Потім увімкніть звук і перевірте.',
-            video: clip(0, 42.5, 'My Family: Mum and Dad visit Nick’s flat'),
-            pairs: [
-              ['Nick (the son)', 'Welcome to Casa de Nick.'],
-              ['Ben (Dad)', 'Your mother thought she’d just pop over.'],
-              ['Susan (Mum)', 'No, I’m fine.']
-            ],
-            rightOrder: [2, 0, 1]
-          },
           {
             id: 'flat-pause',
             type: 'videoquiz',
