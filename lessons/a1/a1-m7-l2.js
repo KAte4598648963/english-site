@@ -1,11 +1,35 @@
 /*
  * A1 · Module 7 · Lesson 2 — Welcome to my flat! (video lesson)
- * Video: “When your mum and dad visit your first flat | My Family - BBC” (YouTube wXFQ-ibAIIM).
+ * Video: “When your mum and dad visit your first flat | My Family - BBC” (YouTube wXFQ-ibAIIM),
+ * owner’s screen recording media/a1/my-family-flat.mp4 (4:13). The lesson uses 0:00–1:08.
  * Target: 5 phrases (Come in! / Welcome to my flat! / Here’s the kitchen. / It’s small, but it’s cosy. / Where’s the bathroom?)
  * + there is / there are vs here is / here are. 15 exercises, strictly linear.
  * Exercise IDs are PERMANENT.
+ *
+ * Transcript 0:00–1:30 (burned-in BBC subtitles; speakers checked by picture, context and voice pitch):
+ *   0:00 SUSAN (behind the door): Nick? It’s Mummy and Daddy, dear.
+ *   0:14 NICK: Welcome to Casa de Nick.
+ *   0:26 BEN: Your mother thought she’d just pop over, and check the place out. 0:30 Come on, let’s go.
+ *   0:31 NICK: What’s wrong, Mum?
+ *   0:33 BEN: Aww. Tears of joy… To see her son doing so well.
+ *   0:39 Stop it! / Be strong.
+ *   0:40 SUSAN: No, I’m fine. Just overwhelmed at how… lovely your place is.
+ *   0:47 NICK: Cool. Well, let me give you the grand tour.
+ *   0:53 NICK: This is the kitchen. This is the living room. This is the dining room. This is the master bedroom.
+ *   1:04 BEN: So many rooms.
+ *   1:07 SUSAN: And where’s the loo? … Oh, dear God.
+ *   1:12 NICK: No, Mum. That’s just for the leak in the ceiling. Loo’s through there.
+ *   1:17 SUSAN: Of course. I’ll just go and freshen up. Hold on. What are you doing?
+ *   1:22 NICK: Well, I’ve only got one bulb, so I have to move it from room to room.
+ *   1:26 SUSAN: Never mind. Eugh. I’m fine.
+ * Target phrases in the video: “Come in!” and “It’s small, but it’s cosy.” — not in the scene. Close versions:
+ *   “Welcome to Casa de Nick.”, “This is the kitchen.”, “And where’s the loo?” — used word for word in ex. 1–2.
  */
 (function () {
+  const VIDEO_SRC = 'media/a1/my-family-flat.mp4';
+  const POSTER = 'media/a1/my-family-flat.jpg';
+  const clip = (start, end, title) => ({ src: VIDEO_SRC, poster: POSTER, start, end, title });
+
   const TEXT_A = {
     title: 'Text A · Cosy flat in Brighton',
     text: `COSY FLAT IN BRIGHTON
@@ -46,6 +70,64 @@ Love, Mum`
     subtitle: 'Відео-урок · there is / there are · here is / here are',
 
     sections: [
+      {
+        id: 'listening',
+        title: 'Video',
+        exercises: [
+          {
+            id: 'flat-mute',
+            type: 'match',
+            title: 'Watch without sound',
+            instructions: 'Подивіться перші 30–40 секунд без звуку. Як ви думаєте, хто що каже? З’єднайте персонажа з фразою. Потім увімкніть звук і перевірте.',
+            video: clip(0, 42.5, 'My Family: Mum and Dad visit Nick’s flat'),
+            pairs: [
+              ['Nick (the son)', 'Welcome to Casa de Nick.'],
+              ['Ben (Dad)', 'Your mother thought she’d just pop over.'],
+              ['Susan (Mum)', 'No, I’m fine.']
+            ],
+            rightOrder: [2, 0, 1]
+          },
+          {
+            id: 'flat-pause',
+            type: 'choice',
+            title: 'Pause: what’s next?',
+            instructions: 'Відео зупиниться 4 рази. Оберіть, що персонаж скаже далі.',
+            items: [
+              {
+                id: 'p1',
+                q: '0:14 — Nick opens the door. What does he say?',
+                video: clip(0, 13.8, 'Pause 1 · 0:00–0:14'),
+                options: ['Come in!', 'Welcome to Casa de Nick.', 'Where’s the bathroom?'],
+                answer: 1
+              },
+              {
+                id: 'p2',
+                q: '0:53 — “Let me give you the grand tour.” What does Nick say next?',
+                video: clip(13.8, 52.6, 'Pause 2 · 0:14–0:53'),
+                options: ['It’s small, but it’s cosy.', 'Where’s the bathroom?', 'This is the kitchen.'],
+                answer: 2
+              },
+              {
+                id: 'p3',
+                q: '1:04 — Nick shows the bedroom. What does Ben say?',
+                video: clip(52.6, 63.8, 'Pause 3 · 0:53–1:04'),
+                options: ['So many rooms.', 'It’s small, but it’s cosy.', 'Come in!'],
+                answer: 0,
+                explain: 'Ben is joking: the flat is very small.'
+              },
+              {
+                id: 'p4',
+                q: '1:07 — What does Susan ask?',
+                video: clip(63.8, 67.3, 'Pause 4 · 1:04–1:07'),
+                options: ['Here’s the kitchen.', 'Welcome to my flat!', 'And where’s the loo?'],
+                answer: 2,
+                explain: 'loo = toilet (British English). In this lesson: Where’s the bathroom?'
+              }
+            ]
+          }
+        ]
+      },
+
       {
         id: 'speaking',
         title: 'Speaking',
@@ -294,7 +376,13 @@ Love, Mum`
       'find the lie': 'знайдіть неправду', 'lie': 'неправда', 'show or tell': 'показати чи розповісти', 'from memory': 'з пам’яті',
       'memory': 'пам’ять', 'exists': 'існує', 'showing': 'показую', 'point at': 'показувати на', 'someone': 'хтось', 'place': 'місце',
       'questions': 'питання', 'many': 'багато', 'words': 'слова', 'about': 'про', 'kitchens': 'кухні', 'windows': 'вікна', 'bedrooms': 'спальні',
-      "lucy's": 'Люсі (чий)', "tom's": 'Тома (чий)', "anna's": 'Анни (чий)', "parents'": 'батьків', 'final check': 'підсумкова перевірка'
+      "lucy's": 'Люсі (чий)', "tom's": 'Тома (чий)', "anna's": 'Анни (чий)', "parents'": 'батьків', 'final check': 'підсумкова перевірка',
+      'casa de nick': 'дім Ніка (жарт, ісп. casa — дім)', 'son': 'син', 'mother': 'мати', 'thought': 'подумала',
+      'pop over': 'заскочити (в гості)', "she'd": 'вона б', "what's next": 'що далі', 'pause': 'пауза', 'opens': 'відчиняє',
+      'grand tour': 'велика екскурсія', 'let me': 'дозвольте мені', 'let me give you': 'дозвольте влаштувати вам', 'next': 'далі',
+      'shows': 'показує', 'so many rooms': 'стільки кімнат', 'so many': 'так багато', 'rooms': 'кімнати', 'loo': 'туалет (розм., брит.)',
+      'toilet': 'туалет', 'british english': 'британська англійська', 'joking': 'жартує', "no, i'm fine": 'ні, я в порядку', 'fine': 'в порядку',
+      'without sound': 'без звуку', 'sound': 'звук', 'watch': 'дивитися', 'does': 'робить (доп. дієслово)', 'say': 'казати', 'ask': 'питати', 'in this lesson': 'у цьому уроці'
     }
   });
 })();

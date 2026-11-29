@@ -573,12 +573,22 @@
      *     or ex.video = { youtube: 'VIDEO_ID', title?, start?, end? } — YouTube embed */
     function renderVideo(v) {
       if (v.src) {
+        const vid = h('video', { src: v.src, poster: v.poster || null, controls: true, playsinline: true, preload: 'metadata' });
+        // optional fragment: start / end in seconds — playback starts at `start` and pauses at `end`
+        const start = Number(v.start) || 0;
+        const end = Number(v.end) || 0;
+        if (start || end) {
+          vid.addEventListener('loadedmetadata', () => { if (start) vid.currentTime = start; });
+          vid.addEventListener('play', () => { if (vid.currentTime < start - 0.3 || (end && vid.currentTime >= end - 0.05)) vid.currentTime = start; });
+          if (end) vid.addEventListener('timeupdate', () => { if (vid.currentTime >= end) { vid.pause(); vid.currentTime = end; } });
+        }
+        const fmt = (s) => { const r = Math.round(s); return Math.floor(r / 60) + ':' + String(r % 60).padStart(2, '0'); };
         return h(
           'details',
           { class: 'passage video-box', open: true },
           h('summary', null, h('span', { class: 'video-emoji' }, '🎬'), v.title || 'Video'),
-          h('div', { class: 'video-frame' }, h('video', { src: v.src, poster: v.poster || null, controls: true, playsinline: true, preload: 'metadata' })),
-          h('div', { class: 'video-foot' })
+          h('div', { class: 'video-frame' }, vid),
+          h('div', { class: 'video-foot muted small' }, end ? 'Фрагмент ' + fmt(start) + '–' + fmt(end) + ' (відео зупиниться само)' : null)
         );
       }
       const id = String(v.youtube || '').replace(/[^\w-]/g, '');
