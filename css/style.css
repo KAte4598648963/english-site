@@ -865,3 +865,9 @@ body.translator .lesson textarea, body.translator .lesson input[type='text'] { c
 .ex-videoquiz .vq-live { border-left: 3px solid var(--sc, var(--primary)); padding-left: 12px; }
 .ex-videoquiz .vq-actions { display: flex; justify-content: flex-end; margin: 6px 0 14px; }
 .ex-videoquiz .vq-history { opacity: .85; }
+/* ---- speaking: plain list ---- */
+.ex-speak-list .speak-list-group { margin-bottom: 16px; }
+.ex-speak-list .speak-list { margin: 6px 0 0; padding-left: 1.6em; display: grid; gap: 10px; font-size: 1.05rem; line-height: 1.5; }
+.ex-speak-list .speak-list li .icon-btn { vertical-align: middle; }
+/* ---- reading: picture inside a text card ---- */
+.rule-body img.read-pic { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 12px; margin: 0 0 14px; }
