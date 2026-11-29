@@ -3,8 +3,8 @@
  * Video: “When your mum and dad visit your first flat | My Family - BBC” (YouTube wXFQ-ibAIIM),
  * owner’s screen recording media/a1/my-family-flat.mp4 (4:13). The lesson uses 0:00–1:08.
  * Target: 5 phrases (Come in! / Welcome to my flat! / Here’s the kitchen. / It’s small, but it’s cosy. / Where’s the bathroom?)
- * + there is / there are vs here is / here are. 16 exercises: Video · Speaking · Words and phrases ·
- * Reading (Nick’s story + 6 tasks) · Grammar · Final check.
+ * + there is / there are vs here is / here are. 14 exercises: Video · Speaking · Words and phrases ·
+ * Reading (Nick’s story + 4 tasks) · Grammar · Final check.
  * Exercise IDs are PERMANENT.
  *
  * Transcript 0:00–1:30 (burned-in BBC subtitles; speakers checked by picture, context and voice pitch):
@@ -291,37 +291,6 @@ ${NICK_TEXT.split(/\n\s*\n/).map((p) => '<p>' + p + '</p>').join('\n')}
               { id: 'w8', text: 'Ben helps Nick with the {{rent}}.' }
             ],
             distractors: []
-          },
-          {
-            id: 'nick-order',
-            type: 'order',
-            title: 'Put the words in the correct order',
-            instructions: 'Складіть правильні речення.',
-            items: [
-              { id: 'o1', prompt: 'lives / Nick / alone', answer: 'Nick lives alone.' },
-              { id: 'o2', prompt: 'small / is / His / flat', answer: 'His flat is small.' },
-              { id: 'o3', prompt: 'parents / his / visit / him', answer: 'His parents visit him.' },
-              { id: 'o4', prompt: 'one / has / Nick / lamp', answer: 'Nick has one lamp.' },
-              { id: 'o5', prompt: 'job / lost / his / He', answer: 'He lost his job.' },
-              { id: 'o6', prompt: 'wants / money / landlord / The', answer: 'The landlord wants money.' },
-              { id: 'o7', prompt: 'home / Susan / wants / Nick / to / come', answer: 'Susan wants Nick to come home.' },
-              { id: 'o8', prompt: 'helps / Ben / Nick', answer: 'Ben helps Nick.' }
-            ]
-          },
-          {
-            id: 'nick-match',
-            type: 'match',
-            title: 'Match the questions and answers',
-            instructions: 'З’єднайте питання з відповіддю.',
-            pairs: [
-              ['Where does Nick live?', 'In a small flat.'],
-              ['Who visits Nick?', 'His parents.'],
-              ['Where did Nick work?', 'In a pub.'],
-              ['Why does Susan want Nick home?', 'Because she worries about Nick.'],
-              ['What does the landlord want?', 'Rent money.'],
-              ['Who helps Nick?', 'Ben.']
-            ],
-            rightOrder: [2, 3, 0, 1, 4, 5]
           }
         ]
       },
