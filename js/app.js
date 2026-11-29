@@ -11,7 +11,8 @@
     grammar: { name: 'Grammar', ua: 'Граматика', emoji: '🧩' },
     listening: { name: 'Listening', ua: 'Аудіювання', emoji: '🎧' },
     writing: { name: 'Writing', ua: 'Письмо', emoji: '✍️', homework: true },
-    speaking: { name: 'Speaking', ua: 'Говоріння', emoji: '🗣️' }
+    speaking: { name: 'Speaking', ua: 'Говоріння', emoji: '🗣️' },
+    final: { name: 'Final check', ua: 'Підсумкова перевірка', emoji: '✓' }
   };
   ENG.SECTIONS = SECTIONS;
 
@@ -233,6 +234,7 @@
   /* ---------------- Lesson player ---------------- */
   function LessonView(level, mod, entry, lesson) {
     const lid = lesson.id;
+    ENG.renderVideo = renderVideo; // used by item-level video clips (choice items)
     const flat = [];
     const seen = {};
     (lesson.sections || []).forEach((sec) =>
@@ -386,7 +388,7 @@
             'div',
             { class: 'result-badge ' + (perfect ? 'ok' : 'part') },
             h('span', { class: 'rb-emoji' }, perfect ? '🎉' : '💪'),
-            h('span', null, perfect ? (state.total > 1 ? 'Чудово! ' + state.score + ' / ' + state.total : 'Виконано!') : 'Результат: ' + state.score + ' / ' + state.total + ' — можна спробувати ще')
+            h('span', null, perfect ? (state.total > 1 ? 'Чудово! ' + state.score + ' / ' + state.total + (ex.resultUnit ? ' ' + ex.resultUnit : '') : 'Виконано!') : 'Результат: ' + state.score + ' / ' + state.total + (ex.resultUnit ? ' ' + ex.resultUnit : '') + ' — можна спробувати ще')
           )
         );
         if (!r.noRetry) actions.appendChild(h('button', { class: 'btn btn-ghost', type: 'button', onclick: retry }, ENG.icon('reset'), 'Спробувати ще'));
@@ -428,7 +430,7 @@
         ),
         ex.note ? h('div', { class: 'rule-body ex-note', html: ex.note }) : null,
         ex.images ? renderImages(ex.images) : null,
-        ex.passage ? renderPassage(ex.passage) : null,
+        ex.passage ? [].concat(ex.passage).map(renderPassage) : null,
         ex.video ? renderVideo(ex.video) : null,
         ex.dice ? renderDice(ex.dice) : null,
         ex.audio ? renderAudio(ex.audio, !!state.checked) : null,

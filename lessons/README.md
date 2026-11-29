@@ -13,23 +13,24 @@
 `sections: [{ id: 'reading' | 'vocabulary' | 'grammar' | 'listening' | 'writing' | 'speaking', title, exercises: [...] }]`
 
 ## Типи вправ
-Спільні поля: `id`, `type`, `title`, `instructions`, опційно `passage: { title, text }` (текст для читання), `audio: { title, lines: [{ who, text }] }` (озвучення браузером) та `video: { youtube: 'VIDEO_ID', title, start?, end? }` (вбудоване відео YouTube над вправою; `start`/`end` — у секундах). Також `dice: { results: [{ n: [1, 2], text: '…' }, …] }` — кубик, на який натискають; число показує відповідний текст (зразок — `a1/a1-m8-l1.js`, вправа `speak-roulette`). Зразок відео-уроку — `a1/a1-m7-l1.js`. Також `note: '<html>'` — коротка шпаргалка (таблиця, підказка) зверху над вправою, у стилі правила. Також `images: [{ src: 'media/…/pic.jpg', caption: 'A — A POSTER', alt: 'текст на картинці' }]` — ряд картинок поруч (на телефоні гортаються вбік), натиск відкриває на весь екран; файли клади в `media/<level>/…` (зразок — `a1/a1-m9-l1.js`, вправа `read-match`).
+Спільні поля: `id`, `type`, `title`, `instructions`, опційно `passage: { title, text }` (текст для читання), `audio: { title, lines: [{ who, text }] }` (озвучення браузером) та `video: { youtube: 'VIDEO_ID', title, start?, end? }` (вбудоване відео YouTube над вправою; `start`/`end` — у секундах). Також `dice: { results: [{ n: [1, 2], text: '…' }, …] }` — кубик, на який натискають; число показує відповідний текст (зразок — `a1/a1-m8-l1.js`, вправа `speak-roulette`). Зразок відео-уроку — `a1/a1-m7-l1.js`. `passage` може бути й масивом `[{ title, text }, { title, text }]` — кілька текстів один під одним (зразок — `a1/a1-m7-l2.js`). `resultUnit: 'phrases'` — слово після рахунку в результаті («5 / 5 phrases»). Також `note: '<html>'` — коротка шпаргалка (таблиця, підказка) зверху над вправою, у стилі правила. Також `images: [{ src: 'media/…/pic.jpg', caption: 'A — A POSTER', alt: 'текст на картинці' }]` — ряд картинок поруч (на телефоні гортаються вбік), натиск відкриває на весь екран; файли клади в `media/<level>/…` (зразок — `a1/a1-m9-l1.js`, вправа `read-match`).
 
 | type | поля |
 |---|---|
 | `video` | крок «просто подивись»: `video`, опційно `notice: ['на що звернути увагу']`, `button` |
 | `rule` | `html` — теорія (таблиці, `.ex-line`, `.tip`, `<mark>`) |
-| `choice` | `items: [{ id, q, options: [], answer: <index>, explain? }]` |
+| `choice` | `items: [{ id, q, options: [], answer: <index>, explain?, say?, video? }]` — опції показуються в заданому порядку; `say: 'text'` — кнопка озвучення біля питання (аудіювання); `video: { youtube, start, end }` — свій кліп для пункту (напр. «пауза: що далі?») |
 | `truefalse` | `items: [{ id, s, answer: true/false, explain? }]` |
 | `gap` | `items: [{ id, text: 'I {{went|did go}} home.', hint? }]` — у `{{…}}` правильні варіанти через `|` |
 | `dragdrop` | `items` як у `gap` + `distractors: []` (зайві слова) |
-| `match` | `pairs: [['journey', 'подорож'], …]` |
+| `match` | `pairs: [['journey', 'подорож'], …]`, опційно `rightOrder: [2, 4, 0, 3, 1]` — фіксований порядок правої колонки (індекси пар) замість перемішування |
 | `order` | `items: [{ id, prompt, answer: 'Full sentence.', extra?: ['зайве'] }]` |
 | `flashcards` | `cards: [{ front, back, ipa?, example? }]` |
 | `sort` | `columns: [{ title, ua?, items: ['word', …] }, …]` — розкласти слова по 2–3 колонках |
 | `dictation` | `items: [{ id, text }]` |
 | `writing` | `prompt, minWords, maxWords, phrases[], checklist[], model` |
-| `speaking` | `tasks: [{ id, q, tips?, model? }], phrases[]` |
+| `speaking` | `tasks: [{ id, q, tips?, model? }], phrases[]`, опційно `checklist: ['Come in!', …]` — чекбокси, які відмічає викладач (зберігаються з прогресом), і `teacherNote: '…'` — підказка, видима лише в Teacher mode |
+| `vanish` | `items: [{ id, text: 'Come in!', alts?: ['…'] }]` — «фраза, що зникає»: кожне «Далі» ховає одне слово; коли зникли всі, учень пише фразу повністю (регістр і кінцева пунктуація не враховуються; скорочення ’s — додай у `alts`) |
 
 У рядках JS у одинарних лапках використовуй типографський апостроф `’` (I’ve) — порівняння відповідей його розуміє.
 
