@@ -340,6 +340,7 @@ body, .lvl, .level-card { --lc: var(--lvl-b1); }
 .sec-writing { --sc: var(--c-writing); }
 .sec-speaking { --sc: var(--c-speaking); }
 .sec-finish { --sc: var(--c-finish); }
+.sec-final { --sc: var(--c-finish); }
 
 /* exercise card */
 .ex-card {
@@ -840,3 +841,20 @@ body.translator .lesson textarea, body.translator .lesson input[type='text'] { c
 .rule-body ol.q-list li { margin-bottom: 12px; font-size: 1.05rem; font-weight: 600; padding-left: 4px; }
 .img-row.single { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 600px) { .img-row.single .img-fig { flex: 1 1 100%; } }
+
+/* ---- speaking checklist ---- */
+.speak-checklist { display: grid; gap: 6px; margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); }
+.speak-checklist .check-line { margin: 0; }
+.speak-checklist .check-line.on span { text-decoration: line-through; opacity: .7; }
+/* ---- vanish (disappearing phrase) ---- */
+.ex-vanish .v-meta { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 10px; color: var(--muted); font-size: .9rem; }
+.ex-vanish .v-phrase { display: flex; flex-wrap: wrap; gap: .35em .5em; justify-content: center; align-items: flex-end; min-height: 3.2rem; padding: 18px 12px; font-size: clamp(1.3rem, 5vw, 1.8rem); font-weight: 600; text-align: center; }
+.ex-vanish .v-word { transition: color .25s; border-bottom: 3px solid transparent; line-height: 1.25; }
+.ex-vanish .v-word.gone { color: transparent; border-bottom-color: var(--muted); user-select: none; }
+.ex-vanish .v-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; }
+.ex-vanish .v-input { width: 100%; font-size: 1.1rem; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border-strong); background: var(--surface); color: inherit; }
+.ex-vanish .v-input:focus { outline: none; border-color: var(--primary); }
+.ex-vanish .v-input.right { border-color: var(--ok); background: var(--ok-soft); }
+.ex-vanish .v-input.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.ex-vanish .v-feedback { margin-top: 8px; text-align: center; }
+.q-clip { margin: 6px 0 10px; }

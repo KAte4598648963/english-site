@@ -121,7 +121,8 @@
         const el = h(
           'div',
           { class: 'q-block' },
-          h('div', { class: 'q-text' }, h('span', { class: 'q-num' }, i + 1), h('span', null, item.q)),
+          h('div', { class: 'q-text' }, h('span', { class: 'q-num' }, i + 1), h('span', null, item.q), item.say ? speakBtn(item.say, 'Прослухати') : null),
+          item.video && ENG.renderVideo ? h('div', { class: 'q-clip' }, ENG.renderVideo(item.video)) : null,
           h('div', { class: 'opts' + (item.options.length <= 3 && item.options.every((o) => o.length < 26) ? ' opts-row' : '') }, opts),
           explain
         );
@@ -448,10 +449,12 @@
       let busy = false;
       const left = ex.pairs.map((p, i) => h('button', { class: 'm-card', type: 'button', onclick: () => pick('L', i) }, p[0]));
       const right = ex.pairs.map((p, i) => h('button', { class: 'm-card', type: 'button', onclick: () => pick('R', i) }, p[1]));
-      const rOrder = ENG.shuffle(
-        ex.pairs.map((_, i) => i),
-        ex.id + ':r'
-      );
+      const rOrder = Array.isArray(ex.rightOrder) && ex.rightOrder.length === n
+        ? ex.rightOrder.slice()
+        : ENG.shuffle(
+            ex.pairs.map((_, i) => i),
+            ex.id + ':r'
+          );
       const counter = h('div', { class: 'm-counter' });
 
       function pick(side, i) {
@@ -847,6 +850,28 @@
         return card;
       });
 
+      /* optional checklist: ex.checklist = ['phrase', …] — ticked by the teacher, saved in state.checklist */
+      function checklist() {
+        if (!Array.isArray(ex.checklist) || !ex.checklist.length) return null;
+        st.checklist = st.checklist || {};
+        const count = h('span', { class: 'muted small' });
+        const paintCount = () => (count.textContent = Object.keys(st.checklist).filter((k) => st.checklist[k]).length + ' / ' + ex.checklist.length);
+        const lines = ex.checklist.map((text, ci) => {
+          const cb = h('input', { type: 'checkbox' });
+          cb.checked = !!st.checklist[ci];
+          const line = h('label', { class: 'check-line' + (cb.checked ? ' on' : '') }, cb, h('span', null, text));
+          cb.addEventListener('change', () => {
+            st.checklist[ci] = cb.checked;
+            line.classList.toggle('on', cb.checked);
+            paintCount();
+            api.save();
+          });
+          return line;
+        });
+        paintCount();
+        return h('div', { class: 'speak-checklist' }, h('div', { class: 'mini-label' }, 'Чекліст фраз · ', count), lines);
+      }
+
       function toggleRec(btn, ta, ts) {
         if (active) {
           active.stop();
@@ -883,10 +908,80 @@
         'div',
         { class: 'ex-speaking' },
         phrases.length ? h('div', { class: 'phrases' }, h('div', { class: 'mini-label' }, 'Фрази, які варто використати'), h('div', { class: 'phrase-list' }, phrases.map((p) => h('span', { class: 'phrase' }, p)))) : null,
+        checklist(),
+        ex.teacherNote ? h('div', { class: 't-hint block' }, 'Для викладача: ' + ex.teacherNote) : null,
         cards,
         SR ? null : h('p', { class: 'muted small' }, 'Розпізнавання мовлення недоступне в цьому браузері — відповідай уголос і познач завдання виконаним.')
       );
       return { el, noRetry: true };
+    }
+  };
+
+  /* ---------------- Disappearing phrase ----------------
+   * items: [{ id, text: 'Come in!', alts?: ['Come in'] }]
+   * Each «Далі» hides one more word (deterministic random order). When all words are gone,
+   * the learner types the whole phrase; it is checked with ENG.matches (case / final punctuation ignored). */
+  T.vanish = {
+    render(ex, api) {
+      const st = api.state;
+      st.idx = st.idx || 0;
+      st.hidden = st.hidden || {};
+      st.typed = st.typed || {};
+      st.result = st.result || {};
+      const n = ex.items.length;
+      const wrap = h('div', { class: 'ex-vanish' });
+
+      function paint() {
+        if (st.idx >= n) {
+          const good = ex.items.filter((it, i) => st.result[keyOf(it, i)]).length;
+          wrap.replaceChildren(
+            h('div', { class: 'v-feedback' }, h('p', null, 'Усі фрази пройдено. Правильно написано: ' + good + ' / ' + n + '.')),
+            h('div', { class: 'v-actions' }, h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { st.idx = 0; st.hidden = {}; st.typed = {}; st.result = {}; api.save(); paint(); } }, ENG.icon('reset'), 'Пройти ще раз'))
+          );
+          return;
+        }
+        const item = ex.items[st.idx];
+        const k = keyOf(item, st.idx);
+        const words = item.text.split(/\s+/).filter(Boolean);
+        const order = ENG.shuffle(words.map((_, i) => i), ex.id + ':' + k);
+        const hiddenN = Math.min(st.hidden[k] || 0, words.length);
+        const gone = order.slice(0, hiddenN);
+        const all = hiddenN >= words.length;
+        const phrase = h('div', { class: 'v-phrase', 'aria-live': 'polite' }, words.map((w, wi) => h('span', { class: 'v-word' + (gone.indexOf(wi) >= 0 ? ' gone' : '') }, w)));
+        const meta = h('div', { class: 'v-meta' }, h('span', null, 'Фраза ' + (st.idx + 1) + ' / ' + n), h('span', null, 'Зникло слів: ' + hiddenN + ' / ' + words.length));
+        const actions = h('div', { class: 'v-actions' }, speakBtn(item.text, 'Прослухати фразу'));
+        const parts = [meta, phrase];
+        const nextPhrase = () => { st.idx++; api.save(); if (st.idx >= n) api.finish(ex.items.filter((it, i) => st.result[keyOf(it, i)]).length, n); else paint(); };
+        if (!all) {
+          actions.appendChild(h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { st.hidden[k] = hiddenN + 1; api.save(); paint(); } }, 'Далі', ENG.icon('right')));
+          parts.push(actions);
+        } else {
+          const checked = st.result[k] != null;
+          const input = h('input', { class: 'v-input', type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: 'Напишіть фразу повністю', 'aria-label': 'Напишіть фразу повністю', value: st.typed[k] || '' });
+          input.addEventListener('input', () => { st.typed[k] = input.value; api.save(); });
+          const fb = h('div', { class: 'v-feedback' });
+          const check = () => {
+            if (!(st.typed[k] || '').trim()) return ENG.toast('Спершу напишіть фразу');
+            st.result[k] = ENG.matches(st.typed[k], [item.text].concat(item.alts || []));
+            api.save();
+            paint();
+          };
+          input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (checked) nextPhrase(); else check(); } });
+          if (checked) {
+            input.readOnly = true;
+            input.classList.add(st.result[k] ? 'right' : 'wrong');
+            fb.appendChild(h('p', null, st.result[k] ? 'Правильно!' : 'Правильно: ' + item.text));
+            actions.appendChild(h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { st.hidden[k] = 0; delete st.result[k]; st.typed[k] = ''; api.save(); paint(); } }, ENG.icon('reset'), 'Ще раз'));
+            actions.appendChild(h('button', { class: 'btn btn-primary', type: 'button', onclick: nextPhrase }, st.idx < n - 1 ? 'Наступна фраза' : 'Завершити', ENG.icon('right')));
+          } else {
+            actions.appendChild(h('button', { class: 'btn btn-primary', type: 'button', onclick: check }, ENG.icon('check'), 'Перевірити'));
+          }
+          parts.push(input, h('div', { class: 't-hint block' }, item.text), fb, actions);
+        }
+        wrap.replaceChildren(...parts);
+      }
+      paint();
+      return { el: wrap };
     }
   };
 })();

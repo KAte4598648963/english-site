@@ -100,7 +100,8 @@ window.ENG.registry = [
         title: 'Watch & Talk',
         ua: 'Відео-уроки',
         lessons: [
-          { id: 'a1-m7-l1', slug: 'lesson-1', title: 'What is he doing? Mr Bean 🎬', ua: 'відео · Present Continuous (повторення) · with', file: 'lessons/a1/a1-m7-l1.js' }
+          { id: 'a1-m7-l1', slug: 'lesson-1', title: 'What is he doing? Mr Bean 🎬', ua: 'відео · Present Continuous (повторення) · with', file: 'lessons/a1/a1-m7-l1.js' },
+          { id: 'a1-m7-l2', slug: 'lesson-2', title: 'Welcome to my flat! (video)', ua: 'відео · there is / there are · here is / here are', file: 'lessons/a1/a1-m7-l2.js' }
         ]
       },
       {

@@ -11,7 +11,8 @@
     grammar: { name: 'Grammar', ua: 'Граматика', emoji: '🧩' },
     listening: { name: 'Listening', ua: 'Аудіювання', emoji: '🎧' },
     writing: { name: 'Writing', ua: 'Письмо', emoji: '✍️', homework: true },
-    speaking: { name: 'Speaking', ua: 'Говоріння', emoji: '🗣️' }
+    speaking: { name: 'Speaking', ua: 'Говоріння', emoji: '🗣️' },
+    final: { name: 'Final check', ua: 'Підсумкова перевірка', emoji: '✓' }
   };
   ENG.SECTIONS = SECTIONS;
 
@@ -233,6 +234,7 @@
   /* ---------------- Lesson player ---------------- */
   function LessonView(level, mod, entry, lesson) {
     const lid = lesson.id;
+    ENG.renderVideo = renderVideo; // used by item-level video clips (choice items)
     const flat = [];
     const seen = {};
     (lesson.sections || []).forEach((sec) =>
@@ -386,7 +388,7 @@
             'div',
             { class: 'result-badge ' + (perfect ? 'ok' : 'part') },
             h('span', { class: 'rb-emoji' }, perfect ? '🎉' : '💪'),
-            h('span', null, perfect ? (state.total > 1 ? 'Чудово! ' + state.score + ' / ' + state.total : 'Виконано!') : 'Результат: ' + state.score + ' / ' + state.total + ' — можна спробувати ще')
+            h('span', null, perfect ? (state.total > 1 ? 'Чудово! ' + state.score + ' / ' + state.total + (ex.resultUnit ? ' ' + ex.resultUnit : '') : 'Виконано!') : 'Результат: ' + state.score + ' / ' + state.total + (ex.resultUnit ? ' ' + ex.resultUnit : '') + ' — можна спробувати ще')
           )
         );
         if (!r.noRetry) actions.appendChild(h('button', { class: 'btn btn-ghost', type: 'button', onclick: retry }, ENG.icon('reset'), 'Спробувати ще'));
@@ -428,7 +430,7 @@
         ),
         ex.note ? h('div', { class: 'rule-body ex-note', html: ex.note }) : null,
         ex.images ? renderImages(ex.images) : null,
-        ex.passage ? renderPassage(ex.passage) : null,
+        ex.passage ? [].concat(ex.passage).map(renderPassage) : null,
         ex.video ? renderVideo(ex.video) : null,
         ex.dice ? renderDice(ex.dice) : null,
         ex.audio ? renderAudio(ex.audio, !!state.checked) : null,
@@ -571,12 +573,22 @@
      *     or ex.video = { youtube: 'VIDEO_ID', title?, start?, end? } — YouTube embed */
     function renderVideo(v) {
       if (v.src) {
+        const vid = h('video', { src: v.src, poster: v.poster || null, controls: true, playsinline: true, preload: 'metadata' });
+        // optional fragment: start / end in seconds — playback starts at `start` and pauses at `end`
+        const start = Number(v.start) || 0;
+        const end = Number(v.end) || 0;
+        if (start || end) {
+          vid.addEventListener('loadedmetadata', () => { if (start) vid.currentTime = start; });
+          vid.addEventListener('play', () => { if (vid.currentTime < start - 0.3 || (end && vid.currentTime >= end - 0.05)) vid.currentTime = start; });
+          if (end) vid.addEventListener('timeupdate', () => { if (vid.currentTime >= end) { vid.pause(); vid.currentTime = end; } });
+        }
+        const fmt = (s) => { const r = Math.round(s); return Math.floor(r / 60) + ':' + String(r % 60).padStart(2, '0'); };
         return h(
           'details',
           { class: 'passage video-box', open: true },
           h('summary', null, h('span', { class: 'video-emoji' }, '🎬'), v.title || 'Video'),
-          h('div', { class: 'video-frame' }, h('video', { src: v.src, poster: v.poster || null, controls: true, playsinline: true, preload: 'metadata' })),
-          h('div', { class: 'video-foot' })
+          h('div', { class: 'video-frame' }, vid),
+          h('div', { class: 'video-foot muted small' }, end ? 'Фрагмент ' + fmt(start) + '–' + fmt(end) + ' (відео зупиниться само)' : null)
         );
       }
       const id = String(v.youtube || '').replace(/[^\w-]/g, '');
