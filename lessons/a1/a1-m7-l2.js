@@ -89,36 +89,38 @@ Love, Mum`
           },
           {
             id: 'flat-pause',
-            type: 'choice',
+            type: 'videoquiz',
             title: 'Pause: what’s next?',
             instructions: 'Відео зупиниться 4 рази. Оберіть, що персонаж скаже далі.',
+            player: { src: VIDEO_SRC, poster: POSTER, start: 0, end: 76.5, title: 'My Family: Mum and Dad visit Nick’s flat' },
             items: [
               {
                 id: 'p1',
-                q: '0:14 — Nick opens the door. What does he say?',
-                video: clip(0, 13.8, 'Pause 1 · 0:00–0:14'),
-                options: ['Come in!', 'Welcome to Casa de Nick.', 'Where’s the bathroom?'],
+                at: 13.8,
+                q: 'Nick opens the door to his mum and dad. What does he say?',
+                options: ['Where’s the bathroom?', 'Welcome to Casa de Nick.', 'Goodbye! See you soon.'],
                 answer: 1
               },
               {
                 id: 'p2',
-                q: '0:53 — “Let me give you the grand tour.” What does Nick say next?',
-                video: clip(13.8, 52.6, 'Pause 2 · 0:14–0:53'),
-                options: ['It’s small, but it’s cosy.', 'Where’s the bathroom?', 'This is the kitchen.'],
-                answer: 2
+                at: 52.6,
+                q: '“Let me give you the grand tour.” Nick starts the tour. What does he say?',
+                options: ['Come in!', 'Where’s the bathroom?', 'This is the kitchen.'],
+                answer: 2,
+                explain: 'Mum and Dad are already inside. Nick is at home, so he knows where the bathroom is.'
               },
               {
                 id: 'p3',
-                q: '1:04 — Nick shows the bedroom. What does Ben say?',
-                video: clip(52.6, 63.8, 'Pause 3 · 0:53–1:04'),
-                options: ['So many rooms.', 'It’s small, but it’s cosy.', 'Come in!'],
+                at: 63.8,
+                q: 'The flat is very small. Ben makes a joke. What does he say?',
+                options: ['So many rooms.', 'Welcome to my flat!', 'Come in!'],
                 answer: 0,
-                explain: 'Ben is joking: the flat is very small.'
+                explain: 'Ben is a guest, not the host. “So many rooms” is a joke: the flat is tiny.'
               },
               {
                 id: 'p4',
-                q: '1:07 — What does Susan ask?',
-                video: clip(63.8, 67.3, 'Pause 4 · 1:04–1:07'),
+                at: 67.3,
+                q: 'Susan is a guest. What does she ask Nick?',
                 options: ['Here’s the kitchen.', 'Welcome to my flat!', 'And where’s the loo?'],
                 answer: 2,
                 explain: 'loo = toilet (British English). In this lesson: Where’s the bathroom?'
@@ -382,7 +384,7 @@ Love, Mum`
       'grand tour': 'велика екскурсія', 'let me': 'дозвольте мені', 'let me give you': 'дозвольте влаштувати вам', 'next': 'далі',
       'shows': 'показує', 'so many rooms': 'стільки кімнат', 'so many': 'так багато', 'rooms': 'кімнати', 'loo': 'туалет (розм., брит.)',
       'toilet': 'туалет', 'british english': 'британська англійська', 'joking': 'жартує', "no, i'm fine": 'ні, я в порядку', 'fine': 'в порядку',
-      'without sound': 'без звуку', 'sound': 'звук', 'watch': 'дивитися', 'does': 'робить (доп. дієслово)', 'say': 'казати', 'ask': 'питати', 'in this lesson': 'у цьому уроці'
+      'without sound': 'без звуку', 'goodbye': 'до побачення', 'see you soon': 'до зустрічі', 'starts': 'починає', 'tour': 'екскурсія', 'already': 'вже', 'inside': 'всередині', 'knows': 'знає', 'guest': 'гість', 'host': 'господар', 'joke': 'жарт', 'makes a joke': 'жартує', 'tiny': 'крихітний', 'opens the door': 'відчиняє двері', 'sound': 'звук', 'watch': 'дивитися', 'does': 'робить (доп. дієслово)', 'say': 'казати', 'ask': 'питати', 'in this lesson': 'у цьому уроці'
     }
   });
 })();
