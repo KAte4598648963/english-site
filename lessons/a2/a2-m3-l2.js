@@ -83,6 +83,30 @@ What about Ukraine? Hoverla is the highest mountain in our country, and the Dnip
             ]
           },
           {
+            id: 'vocab-adj-noun-cards',
+            type: 'flashcards',
+            title: 'Adjective → noun: у словосполученнях',
+            instructions: 'Прикметник і іменник від нього — одразу в живих словосполученнях. Переглянь усі картки, а потім поєднай пари в наступній вправі.',
+            cards: [
+              { front: 'high — a high mountain', ipa: '/haɪ/', back: 'висока гора', example: 'Hoverla is a high mountain.' },
+              { front: 'height — the height of the mountain', ipa: '/haɪt/', back: 'висота гори', example: 'The height of Everest is 8,849 metres.' },
+              { front: 'long — a long river', ipa: '/lɒŋ/', back: 'довга річка', example: 'The Nile is a very long river.' },
+              { front: 'length — the length of the river', ipa: '/leŋθ/', back: 'довжина річки', example: 'What is the length of the Dnipro?' },
+              { front: 'deep — a deep lake', ipa: '/diːp/', back: 'глибоке озеро', example: 'Baikal is a very deep lake.' },
+              { front: 'depth — the depth of the lake', ipa: '/depθ/', back: 'глибина озера', example: 'The depth of Baikal is more than 1,600 metres.' },
+              { front: 'wide — a wide street', ipa: '/waɪd/', back: 'широка вулиця', example: 'Khreshchatyk is a wide street.' },
+              { front: 'width — the width of the street', ipa: '/wɪdθ/', back: 'ширина вулиці', example: 'What is the width of this street?' },
+              { front: 'hot — a hot day', ipa: '/hɒt/', back: 'спекотний день', example: 'It was a very hot day in July.' },
+              { front: 'heat — the heat of the desert', ipa: '/hiːt/', back: 'спека пустелі', example: 'Camels can live in the heat of the desert.' },
+              { front: 'dry — dry air', ipa: '/draɪ/', back: 'сухе повітря', example: 'The air in the desert is very dry.' },
+              { front: 'dryness — the dryness of the desert', ipa: '/ˈdraɪnəs/', back: 'сухість пустелі', example: 'Few plants can live with the dryness of the desert.' },
+              { front: 'large — a large island', ipa: '/lɑːdʒ/', back: 'великий острів', example: 'Greenland is a very large island.' },
+              { front: 'size — the size of the island', ipa: '/saɪz/', back: 'розмір острова', example: 'What is the size of Greenland?' },
+              { front: 'old — an old city', ipa: '/əʊld/', back: 'старовинне місто', example: 'Lviv is an old city.' },
+              { front: 'age — the age of the city', ipa: '/eɪdʒ/', back: 'вік міста', example: 'The age of Lviv is more than 750 years.' }
+            ]
+          },
+          {
             id: 'vocab-match',
             type: 'match',
             title: 'Adjective → noun',
@@ -335,7 +359,7 @@ The best food to try is varenyky — the most popular ones have potato or cherri
       'country': 'країна', 'flows': 'тече', 'entirely': 'повністю', 'through': 'через', 'beautiful': 'гарний', 'simply': 'просто', 'home': 'дім',
       'warmest': 'найтепліше', 'newest': 'найновіше', 'danube': 'Дунай', 'safe': 'безпечний', 'climbing': 'сходження', 'ocean': 'океан', 'sea': 'море',
       'island': 'острів', 'waterfall': 'водоспад', 'coast': 'узбережжя', 'population': 'населення', 'greenland': 'Гренландія', 'pacific': 'Тихий океан',
-      'falls': 'водоспад', 'few': 'небагато', 'height': 'висота', 'length': 'довжина', 'depth': 'глибина', 'wide': 'широкий', 'width': 'ширина',
+      'falls': 'водоспад', 'few': 'небагато', 'deep': 'глибокий', 'hot': 'гарячий, спекотний', 'old': 'старий', 'city': 'місто', 'street': 'вулиця', 'air': 'повітря', 'plants': 'рослини', 'camels': 'верблюди', 'more than': 'більше ніж', 'height': 'висота', 'length': 'довжина', 'depth': 'глибина', 'wide': 'широкий', 'width': 'ширина',
       'heat': 'спека', 'dry': 'сухий', 'dryness': 'сухість', 'large': 'великий', 'size': 'розмір', 'age': 'вік', 'peninsula': 'півострів',
       'heard': 'почули', 'black sea': 'Чорне море', 'best': 'найкращий', 'worst': 'найгірший', 'furthest': 'найдальший', 'least': 'найменш',
       'ever': 'коли-небудь', 'film': 'фільм', 'seen': 'бачив', 'student': 'студент', 'class': 'клас', 'day': 'день', 'life': 'життя', 'cheapest': 'найдешевший',
