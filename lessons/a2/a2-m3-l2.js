@@ -150,6 +150,17 @@ What about Ukraine? Hoverla is the highest mountain in our country, and the Dnip
             title: 'Superlative adjectives',
             instructions: 'Як сказати «найвищий», «найдорожчий», «найкращий». Правила дуже схожі на вищий ступінь!',
             html: `
+<h3>Три ступені порівняння</h3>
+<div class="table-wrap"><table>
+  <tr><th>Звичайний</th><th>Вищий</th><th>Найвищий</th></tr>
+  <tr><td>tall — високий</td><td>tall<b>er</b> — вищий</td><td><b>the</b> tall<b>est</b> — найвищий</td></tr>
+  <tr><td>small — маленький</td><td>small<b>er</b> — менший</td><td><b>the</b> small<b>est</b> — найменший</td></tr>
+  <tr><td>long — довгий</td><td>long<b>er</b> — довший</td><td><b>the</b> long<b>est</b> — найдовший</td></tr>
+  <tr><td>old — старий</td><td>old<b>er</b> — старший</td><td><b>the</b> old<b>est</b> — найстарший</td></tr>
+  <tr><td>cold — холодний</td><td>cold<b>er</b> — холодніший</td><td><b>the</b> cold<b>est</b> — найхолодніший</td></tr>
+  <tr><td>cheap — дешевий</td><td>cheap<b>er</b> — дешевший</td><td><b>the</b> cheap<b>est</b> — найдешевший</td></tr>
+</table></div>
+
 <h3>1. Як утворити найвищий ступінь</h3>
 <div class="table-wrap"><table>
   <tr><th>Прикметник</th><th>Вищий</th><th>Найвищий</th></tr>
@@ -162,21 +173,7 @@ What about Ukraine? Hoverla is the highest mountain in our country, and the Dnip
 </table></div>
 <p>⚠️ Майже завжди з <b>the</b>: the highest, the most beautiful. Можна замінити на присвійний: <b>my best</b> friend.</p>
 
-<h3>2. in чи of?</h3>
-<div class="table-wrap"><table>
-  <tr><th>in + місце / група</th><th>of + період / кількість</th></tr>
-  <tr><td>the highest mountain <b>in</b> the world<br>the best student <b>in</b> the class</td><td>the best day <b>of</b> my life<br>the cheapest <b>of</b> the three hotels</td></tr>
-</table></div>
-<p>⚠️ <span class="no">the highest mountain of the world</span> → <span class="yes">…in the world</span></p>
-
-<h3>3. Корисні вирази</h3>
-<ul>
-  <li><b>one of the</b> + найвищий ступінь + іменник у <b>множині</b>: one of the most dangerous <b>trips</b>.</li>
-  <li>найвищий ступінь + <b>I’ve ever…</b>: It’s the best film <b>I’ve ever seen</b>.</li>
-  <li><b>the least</b> = найменш: the least expensive hotel.</li>
-</ul>
-
-<h3>4. Порівняльний vs найвищий</h3>
+<h3>2. Порівняльний vs найвищий</h3>
 <div class="ex-line">The Dnipro is <b>longer than</b> the Desna. <span class="muted">(два об’єкти)</span></div>
 <div class="ex-line">The Dnipro is <b>the longest</b> river in Ukraine. <span class="muted">(один з багатьох)</span></div>
 
@@ -359,7 +356,7 @@ The best food to try is varenyky — the most popular ones have potato or cherri
       'country': 'країна', 'flows': 'тече', 'entirely': 'повністю', 'through': 'через', 'beautiful': 'гарний', 'simply': 'просто', 'home': 'дім',
       'warmest': 'найтепліше', 'newest': 'найновіше', 'danube': 'Дунай', 'safe': 'безпечний', 'climbing': 'сходження', 'ocean': 'океан', 'sea': 'море',
       'island': 'острів', 'waterfall': 'водоспад', 'coast': 'узбережжя', 'population': 'населення', 'greenland': 'Гренландія', 'pacific': 'Тихий океан',
-      'falls': 'водоспад', 'few': 'небагато', 'deep': 'глибокий', 'hot': 'гарячий, спекотний', 'old': 'старий', 'city': 'місто', 'street': 'вулиця', 'air': 'повітря', 'plants': 'рослини', 'camels': 'верблюди', 'more than': 'більше ніж', 'height': 'висота', 'length': 'довжина', 'depth': 'глибина', 'wide': 'широкий', 'width': 'ширина',
+      'falls': 'водоспад', 'few': 'небагато', 'tall': 'високий (про людей, будинки)', 'small': 'маленький', 'cold': 'холодний', 'cheap': 'дешевий', 'deep': 'глибокий', 'hot': 'гарячий, спекотний', 'old': 'старий', 'city': 'місто', 'street': 'вулиця', 'air': 'повітря', 'plants': 'рослини', 'camels': 'верблюди', 'more than': 'більше ніж', 'height': 'висота', 'length': 'довжина', 'depth': 'глибина', 'wide': 'широкий', 'width': 'ширина',
       'heat': 'спека', 'dry': 'сухий', 'dryness': 'сухість', 'large': 'великий', 'size': 'розмір', 'age': 'вік', 'peninsula': 'півострів',
       'heard': 'почули', 'black sea': 'Чорне море', 'best': 'найкращий', 'worst': 'найгірший', 'furthest': 'найдальший', 'least': 'найменш',
       'ever': 'коли-небудь', 'film': 'фільм', 'seen': 'бачив', 'student': 'студент', 'class': 'клас', 'day': 'день', 'life': 'життя', 'cheapest': 'найдешевший',
