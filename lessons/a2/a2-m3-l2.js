@@ -165,9 +165,6 @@ What about Ukraine? Hoverla is the highest mountain in our country, and the Dnip
 <div class="table-wrap"><table>
   <tr><th>Прикметник</th><th>Вищий</th><th>Найвищий</th></tr>
   <tr><td>короткий: high, long, cold</td><td>higher</td><td><b>the</b> high<b>est</b>, the long<b>est</b>, the cold<b>est</b></td></tr>
-  <tr><td>на -e: large, safe</td><td>larger</td><td><b>the</b> large<b>st</b>, the safe<b>st</b></td></tr>
-  <tr><td>подвоєння: big, hot</td><td>bigger</td><td><b>the</b> bi<b>gg</b>est, the ho<b>tt</b>est</td></tr>
-  <tr><td>на -y: dry, busy</td><td>drier</td><td><b>the</b> dr<b>iest</b>, the bus<b>iest</b></td></tr>
   <tr><td>довгий: dangerous, beautiful</td><td>more dangerous</td><td><b>the most</b> dangerous, <b>the most</b> beautiful</td></tr>
   <tr><td><b>неправильні</b>: good / bad / far</td><td>better / worse / further</td><td><b>the best</b> / <b>the worst</b> / <b>the furthest</b></td></tr>
 </table></div>
@@ -180,7 +177,15 @@ What about Ukraine? Hoverla is the highest mountain in our country, and the Dnip
 <div class="tip">⚠️ <b>Типові помилки</b><br>
 <span class="no">It’s the most big city.</span> → <span class="yes">It’s the biggest city.</span><br>
 <span class="no">She is best student.</span> → <span class="yes">She is the best student.</span><br>
-<span class="no">one of the most beautiful place</span> → <span class="yes">one of the most beautiful places</span></div>`
+<span class="no">one of the most beautiful place</span> → <span class="yes">one of the most beautiful places</span></div>
+
+<h3>3. Особливості написання</h3>
+<div class="table-wrap"><table>
+  <tr><th>Прикметник</th><th>Вищий</th><th>Найвищий</th></tr>
+  <tr><td>на -e: large, safe</td><td>larger</td><td><b>the</b> large<b>st</b>, the safe<b>st</b></td></tr>
+  <tr><td>подвоєння: big, hot</td><td>bigger</td><td><b>the</b> bi<b>gg</b>est, the ho<b>tt</b>est</td></tr>
+  <tr><td>на -y: dry, busy</td><td>drier</td><td><b>the</b> dr<b>iest</b>, the bus<b>iest</b></td></tr>
+</table></div>`
           },
           {
             id: 'gram-form',
